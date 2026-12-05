@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Tasky</string>
+    <string name="label_site">Site: %1$s</string>
+    <string name="label_status">Status: %1$s</string>
+    <string name="detail_location">Site Location: %1$s</string>
+    <string name="detail_status">Current Status: %1$s</string>
+    <string name="btn_in_progress">Mark as In Progress</string>
+    <string name="btn_completed">Mark as Completed</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
 </resources>
