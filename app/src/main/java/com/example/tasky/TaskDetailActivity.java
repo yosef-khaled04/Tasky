@@ -1,0 +1,45 @@
+package com.example.tasky;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class TaskDetailActivity extends AppCompatActivity {
+
+    private TaskRepository repository;
+    private TaskEntity task;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_task_detail);
+
+        repository = new TaskRepository(this);
+        task = (TaskEntity) getIntent().getSerializableExtra("EXTRA_TASK");
+
+        TextView tvTitle = findViewById(R.id.tvDetailTitle);
+        TextView tvLocation = findViewById(R.id.tvDetailLocation);
+        TextView tvStatus = findViewById(R.id.tvDetailStatus);
+        Button btnInProgress = findViewById(R.id.btnMarkInProgress);
+        Button btnCompleted = findViewById(R.id.btnMarkCompleted);
+
+        if (task != null) {
+            tvTitle.setText(task.getTitle());
+            tvLocation.setText("Site Location: " + task.getLocation());
+            tvStatus.setText("Current Status: " + task.getStatus());
+        }
+
+        btnInProgress.setOnClickListener(v -> changeStatus("In Progress"));
+        btnCompleted.setOnClickListener(v -> changeStatus("Completed"));
+    }
+
+    private void changeStatus(String newStatus) {
+        if (task == null) return;
+        repository.updateStatus(task.getId(), newStatus, () -> {
+            Toast.makeText(this, "Status: " + newStatus, Toast.LENGTH_SHORT).show();
+            finish();   // رجوع للليستة، وonResume بيحدّثها
+        });
+    }
+}
