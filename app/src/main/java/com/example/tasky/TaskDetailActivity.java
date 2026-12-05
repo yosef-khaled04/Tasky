@@ -27,8 +27,9 @@ public class TaskDetailActivity extends AppCompatActivity {
 
         if (task != null) {
             tvTitle.setText(task.getTitle());
-            tvLocation.setText("Site Location: " + task.getLocation());
-            tvStatus.setText("Current Status: " + task.getStatus());
+            tvLocation.setText(getString(R.string.detail_location, task.getLocation()));
+            tvStatus.setText(getString(R.string.detail_status,
+                    StatusUtils.toDisplay(this, task.getStatus())));
         }
 
         btnInProgress.setOnClickListener(v -> changeStatus("In Progress"));
@@ -38,8 +39,10 @@ public class TaskDetailActivity extends AppCompatActivity {
     private void changeStatus(String newStatus) {
         if (task == null) return;
         repository.updateStatus(task.getId(), newStatus, () -> {
-            Toast.makeText(this, "Status: " + newStatus, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.label_status,
+                    StatusUtils.toDisplay(this, newStatus)), Toast.LENGTH_SHORT).show();
             finish();   // رجوع للليستة، وonResume بيحدّثها
         });
     }
+
 }

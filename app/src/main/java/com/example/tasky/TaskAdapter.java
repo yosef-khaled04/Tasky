@@ -1,5 +1,6 @@
 package com.example.tasky;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,9 +35,13 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     @Override
     public void onBindViewHolder(@NonNull TaskViewHolder holder, int position) {
         TaskEntity task = tasks.get(position);
+        Context ctx = holder.itemView.getContext();
+
         holder.tvTitle.setText(task.getTitle());
-        holder.tvLocation.setText("Site: " + task.getLocation());
-        holder.tvStatus.setText("Status: " + task.getStatus());
+        holder.tvLocation.setText(ctx.getString(R.string.label_site, task.getLocation()));
+        holder.tvStatus.setText(ctx.getString(R.string.label_status,
+                StatusUtils.toDisplay(ctx, task.getStatus())));
+
         holder.itemView.setOnClickListener(v -> listener.onTaskClick(task));
     }
 
