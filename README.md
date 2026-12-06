@@ -17,18 +17,22 @@
 
 ## 📖 About
 
-Tasky lists field tasks (title, site location, status) and lets the user move each task through its workflow: **Pending → In Progress → Completed**.
+Tasky lets the user add field tasks (title, site location, status and an optional photo) and move each task through its workflow: **Pending → In Progress → Completed**.
 
 All data is stored locally with **Room Database**, so changes stay on the device even after the app is closed.
 
-The project was built as part of the **Advanced App Development** course (Software Development Department, UCAS). It covers moving from raw SQLite to Room, doing database work on a background thread, localization, and CI/CD.
+The project was built as part of the **Advanced App Development** course (Software Development Department, UCAS). It covers moving from raw SQLite to Room, database migrations, doing database and file work on a background thread, picking and storing images, localization, and CI/CD.
 
 ## ✨ Features
 
-- 📃 Task list built with `RecyclerView` and Material cards
-- 🔄 Update a task's status from the detail screen
-- 💾 Local storage with **Room** (Entity, DAO, singleton Database)
-- 🧵 All database work runs on a **background thread** (`ExecutorService`); results come back to the UI thread via a `Handler`
+- 📃 Task list built with `RecyclerView` and Material cards, with a photo thumbnail and a colored status
+- ➕ **Floating Action Button** opens the **Add Task** screen
+- 📝 Add Task form: title, location, status dropdown, with validation errors shown on the field
+- 🖼️ Optional **photo** for each task, chosen with the Android **Photo Picker** (no storage permission needed)
+- 🔍 Details screen with the large photo and buttons to update the status
+- 🗂️ Empty state message when there are no tasks; newest tasks appear first
+- 💾 Local storage with **Room** (Entity, DAO, singleton Database) and a **migration** from v1 to v2 that keeps existing data
+- 🧵 All database and file work runs on a **background thread** (`ExecutorService`); results come back to the UI thread via a `Handler`
 - 🌍 **Arabic and English** UI with full **RTL** support
 - 🤖 **GitHub Actions** builds the APK on every push and publishes a release on every version tag
 
@@ -37,11 +41,13 @@ The project was built as part of the **Advanced App Development** course (Softwa
 ```
 ┌──────────────────────────┐
 │  MainActivity            │   UI only: no direct database queries
+│  AddTaskActivity         │
 │  TaskDetailActivity      │
 └────────────┬─────────────┘
              │ callbacks
 ┌────────────▼─────────────┐
 │  TaskRepository          │   ExecutorService (background) + Handler (main thread)
+│  ImageStorage            │   copies the picked photo into internal storage
 └────────────┬─────────────┘
              │
 ┌────────────▼─────────────┐
@@ -50,7 +56,7 @@ The project was built as part of the **Advanced App Development** course (Softwa
              │
 ┌────────────▼─────────────┐
 │  AppDatabase (Singleton) │   volatile + synchronized (double-checked locking)
-│  TaskEntity  (@Entity)   │   table: tasks
+│  TaskEntity  (@Entity)   │   table: tasks (version 2: + imagePath)
 └──────────────────────────┘
 ```
 
@@ -61,14 +67,17 @@ app/src/main/
 ├── java/com/example/tasky/
 │   ├── TaskEntity.java          # @Entity: the "tasks" table
 │   ├── TaskDao.java             # @Dao: database operations
-│   ├── AppDatabase.java         # @Database: singleton access point
+│   ├── AppDatabase.java         # @Database: singleton + migration 1 → 2
 │   ├── TaskRepository.java      # runs DAO calls off the main thread
+│   ├── ImageStorage.java        # copies a picked photo into the app's files
 │   ├── TaskAdapter.java         # RecyclerView adapter
 │   ├── StatusUtils.java         # translates stored status for display
-│   ├── MainActivity.java        # task list screen
-│   └── TaskDetailActivity.java  # task details + status buttons
+│   ├── MainActivity.java        # task list screen + FAB
+│   ├── AddTaskActivity.java     # add task form + photo picker
+│   └── TaskDetailActivity.java  # task details, photo, status buttons
 └── res/
-    ├── layout/                  # activity_main, item_task, activity_task_detail
+    ├── drawable/                # ic_add, ic_add_photo
+    ├── layout/                  # activity_main, item_task, activity_add_task, activity_task_detail
     ├── values/strings.xml       # English strings
     └── values-ar/strings.xml    # Arabic strings
 ```
@@ -79,8 +88,9 @@ app/src/main/
 |---|---|
 | Language | Java 11 |
 | Min / Target SDK | 24 / 37 |
-| Local database | Room 2.8.4 (`room-runtime` + `room-compiler` via `annotationProcessor`) |
-| UI | XML layouts, RecyclerView, Material Components |
+| Local database | Room 2.6.1 (`room-runtime` + `room-compiler` via `annotationProcessor`) |
+| Images | Photo Picker (`ActivityResultContracts.PickVisualMedia`) + **Glide 4.16.0** for loading |
+| UI | XML layouts, RecyclerView, Material Components (FAB, TextInputLayout, exposed dropdown) |
 | Concurrency | `ExecutorService` + `Handler(Looper.getMainLooper())` |
 | Build | Gradle (Kotlin DSL), JDK 25 toolchain |
 | CI/CD | GitHub Actions |
@@ -117,7 +127,7 @@ git clone https://github.com/yosef-khaled04/Tasky.git
 
 1. Open the project in Android Studio and let Gradle sync.
 2. Run the app on an emulator or a device (▶️).
-3. On first launch the app adds 3 sample tasks to the database.
+3. The list starts empty: tap **+** to add your first task.
 
 Or just install the APK from the [latest release](https://github.com/yosef-khaled04/Tasky/releases/latest).
 
@@ -131,11 +141,12 @@ Each feature is developed on its own branch and merged through a Pull Request:
 | `feature/room-database-migration` | Room persistence (course assignment) |
 | `feature/arabic-localization` | Arabic strings and RTL support |
 | `feature/github-actions-apk` | CI workflow and APK releases |
+| `feature/add-task-screen` | Assignment 1: add task screen, FAB, photos, list polish |
 
 ## 🗺️ Roadmap
 
 - [ ] Replace callbacks and `onResume` reloads with **LiveData**
-- [ ] Add a screen for creating new tasks
+- [x] Add a screen for creating new tasks (with a photo)
 - [ ] Store status as an `enum` with a `@TypeConverter`
 - [ ] Move the UI to **Fragments**
 - [ ] Add a **ViewModel** (MVVM)
