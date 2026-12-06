@@ -36,6 +36,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
         recyclerView.setAdapter(adapter);
+        findViewById(R.id.fabAddTask).setOnClickListener(v ->
+                startActivity(new Intent(this, AddTaskActivity.class)));
+
     }
 
     @Override

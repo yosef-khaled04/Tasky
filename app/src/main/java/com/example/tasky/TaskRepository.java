@@ -22,11 +22,6 @@ public class TaskRepository {
     // بيجيب كل المهام (ولو القاعدة فاضية بيضيف بيانات تجريبية)
     public void loadTasks(Callback<List<TaskEntity>> callback) {
         executor.execute(() -> {                       // Background thread
-            if (taskDao.getAllTasks().isEmpty()) {
-                taskDao.insert(new TaskEntity("Fiber Node Failure", "Zone 4, Street 10", "Pending"));
-                taskDao.insert(new TaskEntity("Substation Backup Offline", "Main Substation B", "In Progress"));
-                taskDao.insert(new TaskEntity("Optical Splitter Re-patch", "Industrial Sector 9", "Pending"));
-            }
             List<TaskEntity> tasks = taskDao.getAllTasks();
             mainHandler.post(() -> callback.onResult(tasks));   // رجوع للـ Main thread
         });
@@ -39,4 +34,12 @@ public class TaskRepository {
             mainHandler.post(onDone);
         });
     }
+    // إضافة مهمة جديدة
+    public void insert(TaskEntity task, Runnable onDone) {
+        executor.execute(() -> {          // Worker: الكتابة بالقاعدة
+            taskDao.insert(task);
+            mainHandler.post(onDone);     // Main: نخبر الشاشة إنه خلص
+        });
+    }
+
 }

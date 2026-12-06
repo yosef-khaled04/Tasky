@@ -9,4 +9,5 @@
     <string name="status_pending">معلّقة</string>
     <string name="status_in_progress">قيد التنفيذ</string>
     <string name="status_completed">مكتملة</string>
+    <string name="add_task">إضافة مهمة</string>
 </resources>

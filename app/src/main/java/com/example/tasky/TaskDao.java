@@ -19,7 +19,7 @@ public interface TaskDao {
     @Delete
     void delete(TaskEntity task);
 
-    @Query("SELECT * FROM tasks")
+    @Query("SELECT * FROM tasks ORDER BY id DESC")
     List<TaskEntity> getAllTasks();
 
     @Query("SELECT * FROM tasks WHERE id = :id")
