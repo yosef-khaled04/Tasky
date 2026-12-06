@@ -1,6 +1,7 @@
 package com.example.tasky;
 
 import android.content.Context;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import java.util.List;
@@ -14,11 +15,12 @@ public class TaskRepository {
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final TaskDao taskDao;
+    private final Context appContext;
 
     public TaskRepository(Context context) {
+        appContext = context.getApplicationContext();
         taskDao = AppDatabase.getInstance(context).taskDao();
     }
-
     // بيجيب كل المهام (ولو القاعدة فاضية بيضيف بيانات تجريبية)
     public void loadTasks(Callback<List<TaskEntity>> callback) {
         executor.execute(() -> {                       // Background thread
@@ -39,6 +41,17 @@ public class TaskRepository {
         executor.execute(() -> {          // Worker: الكتابة بالقاعدة
             taskDao.insert(task);
             mainHandler.post(onDone);     // Main: نخبر الشاشة إنه خلص
+        });
+    }
+
+    // حفظ مهمة مع صورة: النسخ والحفظ كلهم بالخلفية
+    public void insertWithImage(TaskEntity task, Uri imageUri, Runnable onDone) {
+        executor.execute(() -> {
+            if (imageUri != null) {
+                task.setImagePath(ImageStorage.copyToInternal(appContext, imageUri));
+            }
+            taskDao.insert(task);
+            mainHandler.post(onDone);
         });
     }
 

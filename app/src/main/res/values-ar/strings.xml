@@ -10,4 +10,14 @@
     <string name="status_in_progress">قيد التنفيذ</string>
     <string name="status_completed">مكتملة</string>
     <string name="add_task">إضافة مهمة</string>
+    <string name="new_task">مهمة جديدة</string>
+    <string name="hint_title">العنوان</string>
+    <string name="hint_location">الموقع</string>
+    <string name="hint_status">الحالة</string>
+    <string name="add_photo_hint">اضغط لإضافة صورة (اختياري)</string>
+    <string name="save_task">حفظ المهمة</string>
+    <string name="error_title_required">العنوان مطلوب</string>
+    <string name="error_location_required">الموقع مطلوب</string>
+    <string name="task_saved">تم حفظ المهمة</string>
+    <string name="change_photo">اضغط لتغيير الصورة</string>
 </resources>

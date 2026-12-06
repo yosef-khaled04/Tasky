@@ -10,4 +10,14 @@
     <string name="status_in_progress">In Progress</string>
     <string name="status_completed">Completed</string>
     <string name="add_task">Add task</string>
+    <string name="new_task">New Task</string>
+    <string name="hint_title">Title</string>
+    <string name="hint_location">Location</string>
+    <string name="hint_status">Status</string>
+    <string name="add_photo_hint">Tap to add a photo (optional)</string>
+    <string name="save_task">Save Task</string>
+    <string name="error_title_required">Title is required</string>
+    <string name="error_location_required">Location is required</string>
+    <string name="task_saved">Task saved</string>
+    <string name="change_photo">Tap to change photo</string>
 </resources>
