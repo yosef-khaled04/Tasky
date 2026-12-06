@@ -1,6 +1,7 @@
 package com.example.tasky;
 
 import android.content.Context;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import java.util.List;
@@ -14,19 +15,15 @@ public class TaskRepository {
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final TaskDao taskDao;
+    private final Context appContext;
 
     public TaskRepository(Context context) {
+        appContext = context.getApplicationContext();
         taskDao = AppDatabase.getInstance(context).taskDao();
     }
-
     // بيجيب كل المهام (ولو القاعدة فاضية بيضيف بيانات تجريبية)
     public void loadTasks(Callback<List<TaskEntity>> callback) {
         executor.execute(() -> {                       // Background thread
-            if (taskDao.getAllTasks().isEmpty()) {
-                taskDao.insert(new TaskEntity("Fiber Node Failure", "Zone 4, Street 10", "Pending"));
-                taskDao.insert(new TaskEntity("Substation Backup Offline", "Main Substation B", "In Progress"));
-                taskDao.insert(new TaskEntity("Optical Splitter Re-patch", "Industrial Sector 9", "Pending"));
-            }
             List<TaskEntity> tasks = taskDao.getAllTasks();
             mainHandler.post(() -> callback.onResult(tasks));   // رجوع للـ Main thread
         });
@@ -39,4 +36,23 @@ public class TaskRepository {
             mainHandler.post(onDone);
         });
     }
+    // إضافة مهمة جديدة
+    public void insert(TaskEntity task, Runnable onDone) {
+        executor.execute(() -> {          // Worker: الكتابة بالقاعدة
+            taskDao.insert(task);
+            mainHandler.post(onDone);     // Main: نخبر الشاشة إنه خلص
+        });
+    }
+
+    // حفظ مهمة مع صورة: النسخ والحفظ كلهم بالخلفية
+    public void insertWithImage(TaskEntity task, Uri imageUri, Runnable onDone) {
+        executor.execute(() -> {
+            if (imageUri != null) {
+                task.setImagePath(ImageStorage.copyToInternal(appContext, imageUri));
+            }
+            taskDao.insert(task);
+            mainHandler.post(onDone);
+        });
+    }
+
 }

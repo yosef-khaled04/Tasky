@@ -2,6 +2,8 @@ package com.example.tasky;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -36,12 +38,18 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
         recyclerView.setAdapter(adapter);
+        findViewById(R.id.fabAddTask).setOnClickListener(v ->
+                startActivity(new Intent(this, AddTaskActivity.class)));
+
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         // كل ما نرجع للشاشة بنجيب البيانات من جديد من القاعدة
-        repository.loadTasks(tasks -> adapter.setTasks(tasks));
+        repository.loadTasks(tasks -> {
+            adapter.setTasks(tasks);
+            findViewById(R.id.tvEmpty).setVisibility(tasks.isEmpty() ? View.VISIBLE : View.GONE);
+        });
     }
 }

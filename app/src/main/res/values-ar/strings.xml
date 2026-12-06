@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">تاسكي</string>
+    <string name="label_site">الموقع: %1$s</string>
+    <string name="label_status">الحالة: %1$s</string>
+    <string name="detail_location">موقع العمل: %1$s</string>
+    <string name="detail_status">الحالة الحالية: %1$s</string>
+    <string name="btn_in_progress">قيد التنفيذ</string>
+    <string name="btn_completed">تم الإنجاز</string>
+    <string name="status_pending">معلّقة</string>
+    <string name="status_in_progress">قيد التنفيذ</string>
+    <string name="status_completed">مكتملة</string>
+    <string name="add_task">إضافة مهمة</string>
+    <string name="new_task">مهمة جديدة</string>
+    <string name="hint_title">العنوان</string>
+    <string name="hint_location">الموقع</string>
+    <string name="hint_status">الحالة</string>
+    <string name="add_photo_hint">اضغط لإضافة صورة (اختياري)</string>
+    <string name="save_task">حفظ المهمة</string>
+    <string name="error_title_required">العنوان مطلوب</string>
+    <string name="error_location_required">الموقع مطلوب</string>
+    <string name="task_saved">تم حفظ المهمة</string>
+    <string name="change_photo">اضغط لتغيير الصورة</string>
+    <string name="empty_tasks">لا توجد مهام بعد\nاضغط + لإضافة أول مهمة</string>
+</resources>

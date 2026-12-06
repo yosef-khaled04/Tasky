@@ -1,10 +1,16 @@
 package com.example.tasky;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.bumptech.glide.Glide;
+
+import java.io.File;
 
 public class TaskDetailActivity extends AppCompatActivity {
 
@@ -30,6 +36,14 @@ public class TaskDetailActivity extends AppCompatActivity {
             tvLocation.setText(getString(R.string.detail_location, task.getLocation()));
             tvStatus.setText(getString(R.string.detail_status,
                     StatusUtils.toDisplay(this, task.getStatus())));
+            ImageView ivDetailImage = findViewById(R.id.ivDetailImage);
+            if (task.getImagePath() != null) {
+                ivDetailImage.setVisibility(View.VISIBLE);
+                Glide.with(this)
+                        .load(new File(task.getImagePath()))
+                        .centerCrop()
+                        .into(ivDetailImage);
+            }
         }
 
         btnInProgress.setOnClickListener(v -> changeStatus("In Progress"));
