@@ -48,6 +48,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvLocation.setText(ctx.getString(R.string.label_site, task.getLocation()));
         holder.tvStatus.setText(ctx.getString(R.string.label_status,
                 StatusUtils.toDisplay(ctx, task.getStatus())));
+        holder.tvStatus.setTextColor(StatusUtils.toColor(task.getStatus()));
 
         holder.itemView.setOnClickListener(v -> listener.onTaskClick(task));
 

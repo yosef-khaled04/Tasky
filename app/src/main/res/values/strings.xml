@@ -20,4 +20,5 @@
     <string name="error_location_required">Location is required</string>
     <string name="task_saved">Task saved</string>
     <string name="change_photo">Tap to change photo</string>
+    <string name="empty_tasks">No tasks yet\nTap + to add your first task</string>
 </resources>

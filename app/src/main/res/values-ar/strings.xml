@@ -20,4 +20,5 @@
     <string name="error_location_required">الموقع مطلوب</string>
     <string name="task_saved">تم حفظ المهمة</string>
     <string name="change_photo">اضغط لتغيير الصورة</string>
+    <string name="empty_tasks">لا توجد مهام بعد\nاضغط + لإضافة أول مهمة</string>
 </resources>
