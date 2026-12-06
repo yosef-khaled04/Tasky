@@ -1,4 +1,4 @@
-package com.example.tasky; // خلّيه زي اسم الـ package عندك
+package com.example.tasky;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -11,7 +11,8 @@ public class TaskEntity implements Serializable {
     private int id;
     private String title;
     private String location;
-    private String status; // Pending / In Progress / Completed
+    private String status;
+    private String imagePath;
 
     public TaskEntity(String title, String location, String status) {
         this.title = title;
@@ -27,4 +28,12 @@ public class TaskEntity implements Serializable {
     public void setLocation(String location) { this.location = location; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
+    }
 }
