@@ -23,6 +23,12 @@ All data is stored locally with **Room Database**, so changes stay on the device
 
 The project was built as part of the **Advanced App Development** course (Software Development Department, UCAS). It covers moving from raw SQLite to Room, database migrations, doing database and file work on a background thread, picking and storing images, localization, and CI/CD.
 
+## 🎨 Design
+
+The screens were designed in Figma before coding: task list with FAB, empty state, add task form (validation and photo), and task details.
+
+👉 [Open the Figma design](https://www.figma.com/design/n0pNn1qxeWTTuJRgDhCu6S/Tasky-%E2%80%93-Assignment-1-Screens?node-id=4-184)
+
 ## ✨ Features
 
 - 📃 Task list built with `RecyclerView` and Material cards, with a photo thumbnail and a colored status
